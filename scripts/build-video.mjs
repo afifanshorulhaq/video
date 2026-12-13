@@ -67,9 +67,12 @@ const run = (cmd, args) => {
 // opsional: pakai Chrome/Chromium yang sudah terpasang
 const browser = arg("browser-executable", null);
 const browserArgs = browser ? [`--browser-executable=${browser}`] : [];
+// --crf: makin besar = file makin kecil (20 = kualitas tinggi, 26 = hemat ukuran)
+const crf = Number(arg("crf", 20));
 const common = [
   "--codec=h264",
-  "--crf=20",
+  `--crf=${crf}`,
+  "--x264-preset=slow",
   "--pixel-format=yuv420p",
   ...browserArgs,
 ];
